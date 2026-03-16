@@ -1,0 +1,24 @@
+services:
+  redmine:
+    image: redmine
+    container_name: redmine
+    ports:
+      - "8080:3000"
+    environment:
+      - REDMINE_DB_MYSQL=redmine-db
+      - REDMINE_DB_PASSWORD=redmine
+      - REDMINE_SECRET_KEY_BASE=supersecretkey
+    depends_on:
+      - redmine-db
+    volumes:
+      - ./redmine_files:/usr/src/redmine/files
+      - ./redmine_plugins:/usr/src/redmine/plugins
+
+  redmine-db:
+    image: mysql:8.0
+    container_name: redmine-db
+    environment:
+      - MYSQL_ROOT_PASSWORD=redmine
+      - MYSQL_DATABASE=redmine
+    volumes:
+      - ./mysql_data:/var/lib/mysql

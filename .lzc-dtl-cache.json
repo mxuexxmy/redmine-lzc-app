@@ -1,0 +1,40 @@
+{
+  "name": "Redmine",
+  "package": "xyz.mxue.redmine",
+  "description": "Redmine 是一个免费的开源、基于 Web 的项目管理和问题跟踪工具。它允许用户管理多个项目和关联的子项目。它具有每个项目的 wiki 和论坛、时间跟踪和灵活的、基于角色的访问控制。",
+  "homepage": "https://github.com/redmine/redmine",
+  "author": "redmine",
+  "app_features": [],
+  "subdomain": "redmine",
+  "version": "0.0.1",
+  "iconPath": "lzc-app-icon.png",
+  "composePath": "docker-compose.yml",
+  "unsupported_platforms": [],
+  "lastRouteType": "from_compose",
+  "port_mappings": {
+    "redmine_3434_3000": {
+      "use": true,
+      "type": "http",
+      "path": "/",
+      "targetPath": "/"
+    }
+  },
+  "image_mariadb_11.4-noble": {
+    "originalImage": "mariadb:11.4-noble",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/library/mariadb:a4fae4853c9caf5f",
+    "timestamp": "2025-04-12T12:40:53.194Z"
+  },
+  "mariadb_volume_/var/lib/mysql_action": "emptyDir",
+  "mariadb_volume_/var/lib/mysql_location": "app_data",
+  "image_redmine_6.0.1": {
+    "originalImage": "redmine:6.0.1",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/library/redmine:5f94ca67773e9e1c",
+    "timestamp": "2025-04-12T12:41:47.176Z"
+  },
+  "redmine_volume_/usr/src/redmine/files_action": "emptyDir",
+  "redmine_volume_/usr/src/redmine/files_location": "app_data",
+  "redmine_volume_/usr/src/redmine/public/assets_action": "emptyDir",
+  "redmine_volume_/usr/src/redmine/public/assets_location": "app_data"
+}

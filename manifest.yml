@@ -1,0 +1,39 @@
+lzc-sdk-version: "0.1"
+name: Redmine
+package: xyz.mxue.redmine
+version: 0.0.1
+description: Redmine 是一个免费的开源、基于 Web 的项目管理和问题跟踪工具。它允许用户管理多个项目和关联的子项目。它具有每个项目的
+  wiki 和论坛、时间跟踪和灵活的、基于角色的访问控制。
+homepage: https://github.com/redmine/redmine
+author: redmine
+application:
+  subdomain: redmine
+  background_task: false
+  multi_instance: false
+  gpu_accel: false
+  kvm_accel: false
+  usb_accel: false
+  routes:
+    - /=http://redmine.xyz.mxue.redmine.lzcapp:3000/
+services:
+  mariadb:
+    image: registry.lazycat.cloud/mxuexxmy/library/mariadb:a4fae4853c9caf5f
+    environment:
+      - MYSQL_ROOT_PASSWORD=superstrangepass
+      - MYSQL_DATABASE=redmine
+      - MYSQL_USER=redmineuser
+      - MYSQL_PASSWORD=redminepass
+    binds:
+      - /lzcapp/var/mysql:/var/lib/mysql
+  redmine:
+    image: registry.lazycat.cloud/mxuexxmy/library/redmine:5f94ca67773e9e1c
+    environment:
+      - REDMINE_DB_MYSQL=redmine-db
+      - REDMINE_DB_DATABASE=redmine
+      - REDMINE_DB_USERNAME=redmineuser
+      - REDMINE_DB_PASSWORD=redminepass
+    depends_on:
+      - mariadb
+    binds:
+      - /lzcapp/var/files:/usr/src/redmine/files
+      - /lzcapp/var/assets:/usr/src/redmine/public/assets
